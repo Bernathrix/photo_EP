@@ -1,0 +1,21 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam classAttributeIconSize 0
+start
+:Взять самое раннее начало t;
+while (Есть следующий интервал?) is (да)
+:Прочитать границы a и b;
+if (t + длительность ≤ a?) then (да)
+:Вернуть t;
+stop
+else (нет)
+:t = max(t, b);
+endif
+endwhile (нет)
+:Вернуть t;
+stop
+@enduml

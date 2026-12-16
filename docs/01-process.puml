@@ -1,0 +1,30 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam classAttributeIconSize 0
+|Администратор|
+start
+:Уточнить пакет, зал и срок;
+:Проверить план смены;
+if (Заказ выполним?) then (да)
+:Подтвердить запись;
+else (нет)
+:Предложить другое время;
+stop
+endif
+|Фотограф|
+:Провести съёмку;
+ :Передать кадры ретушёру;
+|Ретушёр|
+:Отобрать и обработать кадры;
+:Экспортировать файлы;
+if (Нужны копии?) then (да)
+:Выполнить печать;
+endif
+|Администратор|
+:Передать заказ клиенту;
+stop
+@enduml

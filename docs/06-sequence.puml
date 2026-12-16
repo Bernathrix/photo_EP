@@ -1,0 +1,29 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam classAttributeIconSize 0
+hide footbox
+actor "Администратор" as A
+participant "run.py" as R
+participant "planner.py" as P
+participant "Main" as J
+database "SQLite" as D
+A -> R : Запуск
+R -> P : Проверить CSV
+P --> R : Данные смены
+R -> P : plan()
+P --> R : Решения Python
+R -> J : Параметры заказов
+J --> R : Решения Java
+R -> R : Сравнить все поля
+alt Совпадение
+R -> D : Записать смену и операции
+D --> R : Подтвердить транзакцию
+R --> A : Выгрузки и база
+else Расхождение
+R --> A : Сообщить об ошибке
+end
+@enduml

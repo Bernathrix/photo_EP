@@ -1,0 +1,38 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam classAttributeIconSize 0
+hide empty members
+class Studio {
+ +book(Order) : String
+}
+interface Resource {
+ +propose(start, length) : Slot
+ +reserve(Slot)
+}
+class Calendar {
+ -booked : List<Slot>
+ +propose(start, length) : Slot
+ +reserve(Slot)
+}
+class Room {
+ +propose(start, length) : Slot
+}
+class Slot <<record>> {
+ start, end : int
+ +overlaps(Slot) : boolean
+}
+class Order <<record>> {
+ room : String
+ start, due : int
+}
+Order <.left. Studio
+Studio *-- "2" Resource : ретушь, печать
+Studio *-- "0..*" Room
+Resource <|.. Calendar
+Calendar <|-- Room
+Calendar o-- "0..*" Slot
+@enduml
