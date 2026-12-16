@@ -1,0 +1,21 @@
+test_before_booking (test_studio.TestStudio.test_before_booking) ... ok
+test_between_bookings (test_studio.TestStudio.test_between_bookings) ... ok
+test_closing (test_studio.TestStudio.test_closing) ... ok
+test_control (test_studio.TestStudio.test_control) ... ok
+test_deadline (test_studio.TestStudio.test_deadline) ... ok
+test_digital (test_studio.TestStudio.test_digital) ... ok
+test_foreign_key (test_studio.TestStudio.test_foreign_key) ... ok
+test_independent_query (test_studio.TestStudio.test_independent_query) ... ok
+test_invalid_input (test_studio.TestStudio.test_invalid_input) ... ok
+test_java (test_studio.TestStudio.test_java) ... ok
+test_overlap_trigger (test_studio.TestStudio.test_overlap_trigger) ... ok
+test_printer_queue (test_studio.TestStudio.test_printer_queue) ... ok
+test_priority (test_studio.TestStudio.test_priority) ... ok
+test_rejection_does_not_book (test_studio.TestStudio.test_rejection_does_not_book) ... ok
+test_room_reset (test_studio.TestStudio.test_room_reset) ... ok
+test_short_gap (test_studio.TestStudio.test_short_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.704s
+
+OK
